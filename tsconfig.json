@@ -2,7 +2,13 @@
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
 		"strict": true,
-		"types": ["$app/types", "node", "./worker-configuration.d.ts"]
+		"types": ["$app/types", "node"]
 	},
-	"include": ["src", "vite.config.ts", "prettier.config.js", "eslint.config.js"]
+	"include": [
+		"src",
+		"worker-configuration.d.ts",
+		"vite.config.ts",
+		"prettier.config.ts",
+		"eslint.config.js"
+	]
 }
