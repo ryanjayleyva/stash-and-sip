@@ -5,7 +5,6 @@ package-lock.json
 /static/
 
 # Generated / tool config
-worker-configuration.d.ts
 .claude/
 .pi/
 .vscode/
