@@ -1,6 +1,6 @@
 <script lang="ts">
   import '../styles/index.css'
-  import favicon from '#lib/assets/favicon.svg'
+  import favicon from '#lib/assets/favicon.png'
   import type { LayoutProps } from './$types'
   import { page } from '$app/state'
   import { title, description, url } from '#lib'
@@ -16,7 +16,7 @@
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <meta property="og:url" content={canonical} />
-  <link rel="icon" href={favicon} />
+  <link rel="icon" type="image/png" href={favicon} />
 </svelte:head>
 
 <main>
