@@ -1,8 +1,11 @@
 {
 	"name": "stash-and-sip",
-	"version": "0.0.1",
-	"private": true,
+	"description": "Raw notes from between commits and coffee. Stashed thoughts, sipped slowly.",
+	"author": "Ryan Jay Leyva <hello.rjleyva@gmail.com>",
+	"version": "1.0.0",
 	"type": "module",
+	"license": "MIT",
+	"private": true,
 	"imports": {
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
