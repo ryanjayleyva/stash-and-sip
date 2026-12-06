@@ -17,10 +17,7 @@
       {#each links as { title, slug, date } (slug)}
         <li class="note-links__item">
           <span class="note-links__index">{formatShortDate(date)}</span>
-          <a
-            class="note-links__link"
-            href={resolve('/notes/[...slug]', { slug })}
-          >
+          <a class="note-links__link" href={resolve('/[...slug]', { slug })}>
             {title}
           </a>
         </li>
