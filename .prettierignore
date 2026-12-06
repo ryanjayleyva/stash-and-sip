@@ -1,9 +1,11 @@
-# Package Managers
+# Package Manager
 package-lock.json
-pnpm-lock.yaml
-yarn.lock
-bun.lock
-bun.lockb
 
 # Miscellaneous
 /static/
+
+# Generated / tool config
+worker-configuration.d.ts
+.claude/
+.pi/
+.vscode/
