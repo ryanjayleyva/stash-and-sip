@@ -4,7 +4,7 @@
   let {
     host = 'SvelteKit',
     guest = 'Vitest',
-  }: { host: string; guest: string } = $props()
+  }: { host?: string; guest?: string } = $props()
 </script>
 
 <h1>{greet(host)}</h1>
