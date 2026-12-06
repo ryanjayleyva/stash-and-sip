@@ -1,6 +1,7 @@
 <script lang="ts">
   import '../styles/index.css'
   import favicon from '#lib/assets/favicon.png'
+  import Footer from '#lib/components/Footer/Footer.svelte'
   import Header from '#lib/components/Header/Header.svelte'
   import SkipLink from '#lib/components/SkipLink/SkipLink.svelte'
   import type { LayoutProps } from './$types'
@@ -26,3 +27,4 @@
 <main id="main-content">
   {@render children()}
 </main>
+<Footer />
