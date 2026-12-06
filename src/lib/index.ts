@@ -1,7 +1,7 @@
 import { dev } from '$app/env'
 
-export const title = 'Stash And Sip'
+export const title = 'Stash & Sip'
 export const author = 'RJ Leyva'
 export const description =
-  'Raw notes from between commits and coffee. Stashed thoughts, sipped slowly.'
+  'Raw notes, stashed thoughts, sipped slowly. Saved before they vanish into the void.'
 export const url = dev ? 'https://localhost:3000' : 'https://rjleyva.com'
