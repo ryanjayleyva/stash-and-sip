@@ -1,0 +1,10 @@
+@layer normalize, base, themes, prose, utilities;
+
+@import '@fontsource/geist/400.css';
+@import '@fontsource/geist/600.css';
+@import '@fontsource/geist-mono/400.css';
+@import 'modern-normalize' layer(normalize);
+@import './base.css';
+@import './themes.css';
+@import './prose.css';
+@import './utilities.css';
