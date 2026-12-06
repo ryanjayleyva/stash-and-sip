@@ -1,0 +1,22 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-bg);
+}
+
+/* Bar height (~3.7rem) is the anchor for post-layout scroll-margin and .toc offsets */
+.header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.85rem 1rem;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+}
