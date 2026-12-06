@@ -25,7 +25,7 @@
 
 <SkipLink />
 <Header />
-<main id="main-content">
+<main id="main-content" class="page-shell__main">
   {@render children()}
 </main>
 <Footer />
