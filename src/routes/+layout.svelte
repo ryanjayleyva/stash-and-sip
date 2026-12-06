@@ -1,6 +1,7 @@
 <script lang="ts">
   import '../styles/index.css'
   import favicon from '#lib/assets/favicon.png'
+  import SkipLink from '#lib/components/SkipLink/SkipLink.svelte'
   import type { LayoutProps } from './$types'
   import { page } from '$app/state'
   import { title, description, url } from '#lib'
@@ -19,6 +20,7 @@
   <link rel="icon" type="image/png" href={favicon} />
 </svelte:head>
 
-<main>
+<SkipLink />
+<main id="main-content">
   {@render children()}
 </main>
