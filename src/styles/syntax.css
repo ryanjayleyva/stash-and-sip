@@ -1,0 +1,60 @@
+/* Zenbones code theme, ported from Between Commits and Coffee. */
+@layer prose {
+  pre .tok.comment {
+    color: var(--syntax-comment);
+  }
+
+  pre :is(.tok.keyword, .tok.operator) {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  pre :is(.tok.boolean, .tok.function, .tok.variant) {
+    color: var(--color-text);
+  }
+
+  pre
+    :is(
+      .tok.string,
+      .tok.template,
+      .tok.number,
+      .tok.regex,
+      .tok.constant,
+      .tok.unit
+    ) {
+    color: var(--syntax-constant);
+  }
+
+  pre :is(.tok.string_escape, .tok.builtin, .tok.tag_name, .tok.tag) {
+    color: var(--syntax-special);
+    font-weight: 600;
+  }
+
+  pre
+    :is(
+      .tok.identifier,
+      .tok.variable,
+      .tok.property,
+      .tok.attribute,
+      .tok.attr_name,
+      .tok.parameter
+    ) {
+    color: var(--syntax-identifier);
+  }
+
+  pre :is(.tok.type, .tok.class_name, .tok.namespace, .tok.decorator) {
+    color: var(--syntax-type);
+  }
+
+  pre .tok.punctuation {
+    color: var(--syntax-delimiter);
+  }
+
+  pre :is(.tok.deleted, .tok.deleted_marker) {
+    color: var(--color-danger);
+  }
+
+  pre :is(.tok.inserted, .tok.inserted_marker) {
+    color: var(--color-success);
+  }
+}
