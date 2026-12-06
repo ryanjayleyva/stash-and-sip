@@ -2,12 +2,21 @@
   import '../styles/index.css'
   import favicon from '#lib/assets/favicon.svg'
   import type { LayoutProps } from './$types'
+  import { page } from '$app/state'
+  import { title, description, url } from '#lib'
 
   let { children }: LayoutProps = $props()
+
+  // Recomputed on every navigation, so each note gets its own canonical URL.
+  const canonical = $derived(new URL(page.url.pathname, url).href)
 </script>
 
 <svelte:head>
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:url" content={canonical} />
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-{@render children()}
+  {@render children()}
