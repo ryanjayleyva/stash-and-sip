@@ -22,6 +22,12 @@
     --color-cyan-muted: #54787d;
     --color-magenta: #b279a7;
     --color-magenta-muted: #7a5973;
+    --syntax-comment: #918883;
+    --syntax-identifier: #979fa4;
+    --syntax-special: #8d9499;
+    --syntax-constant: #868c91;
+    --syntax-type: #a1938c;
+    --syntax-delimiter: #958781;
     color-scheme: dark;
   }
 }
