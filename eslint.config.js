@@ -40,6 +40,9 @@ export default defineConfig(
   {
     // Override or add rule settings here, such as:
     // 'svelte/button-has-type': 'error'
-    rules: {},
+    rules: {
+      // Browser globals at module top level break SSR on Workers.
+      'svelte/no-top-level-browser-globals': 'error',
+    },
   }
 )
