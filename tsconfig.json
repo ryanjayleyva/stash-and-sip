@@ -9,5 +9,11 @@
     "exactOptionalPropertyTypes": true,
     "types": ["$app/types", "node"]
   },
-  "include": ["src", "vite.config.ts", "prettier.config.ts", "eslint.config.ts"]
+  "include": [
+    "src",
+    "tests",
+    "vite.config.ts",
+    "prettier.config.ts",
+    "eslint.config.ts"
+  ]
 }
