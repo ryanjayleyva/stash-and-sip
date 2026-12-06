@@ -12,7 +12,7 @@ export default defineConfig(
   includeIgnoreFile(gitignorePath),
   globalIgnores(['worker-configuration.d.ts']),
   js.configs.recommended,
-  ts.configs.recommendedTypeChecked,
+  ts.configs.strictTypeChecked,
   svelte.configs.recommended,
   prettier,
   svelte.configs.prettier,
