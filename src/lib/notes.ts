@@ -36,3 +36,45 @@ export function parseNoteMetadata(raw: unknown): NoteMetadata {
     ...(updated === undefined ? {} : { updated }),
   }
 }
+
+export interface NoteLink {
+  title: string
+  slug: string
+  date: Date
+}
+
+const NOTES_PREFIX = '/src/content/notes/'
+
+const noteMetadata = import.meta.glob<unknown>('/src/content/notes/**/*.md', {
+  query: '?metadata',
+  import: 'metadata',
+  eager: true,
+})
+
+/** Parses a frontmatter date such as "December 6, 2026" as a UTC date. */
+export function parseNoteDate(published: string): Date {
+  const date = new Date(`${published} UTC`)
+  if (Number.isNaN(date.valueOf()))
+    throw new Error(`Invalid note date: "${published}"`)
+  return date
+}
+
+/** Every note as a link, newest first. */
+export function getNoteLinks(): NoteLink[] {
+  return Object.entries(noteMetadata)
+    .map(([path, raw]) => ({
+      title: parseNoteMetadata(raw).title,
+      slug: path.slice(NOTES_PREFIX.length, -'.md'.length),
+      date: parseNoteDate(parseNoteMetadata(raw).published),
+    }))
+    .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+}
+
+/** Formats a date as MM/DD in UTC, for the note index. */
+export function formatShortDate(date: Date): string {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'UTC',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date)
+}
