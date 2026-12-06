@@ -1,6 +1,7 @@
 <script lang="ts">
   import '../styles/index.css'
   import favicon from '#lib/assets/favicon.png'
+  import Header from '#lib/components/Header/Header.svelte'
   import SkipLink from '#lib/components/SkipLink/SkipLink.svelte'
   import type { LayoutProps } from './$types'
   import { page } from '$app/state'
@@ -21,6 +22,7 @@
 </svelte:head>
 
 <SkipLink />
+<Header />
 <main id="main-content">
   {@render children()}
 </main>
