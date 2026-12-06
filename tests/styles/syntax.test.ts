@@ -3,7 +3,10 @@ import { describe, expect, it } from 'vitest'
 
 const MIN_CONTRAST = 4.5
 
-const themes = readFileSync(new URL('./themes.css', import.meta.url), 'utf8')
+const themes = readFileSync(
+  new URL('../../src/styles/themes.css', import.meta.url),
+  'utf8'
+)
 
 function color(name: string): string {
   const match = new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i').exec(themes)
