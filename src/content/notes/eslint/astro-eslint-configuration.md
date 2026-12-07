@@ -10,6 +10,10 @@ tags: ['astro', 'eslint', 'typescript', 'react']
 This ESLint configuration targets TypeScript monorepos built with Astro, React
 islands, and Supabase (PostgreSQL).
 
+> **NOTE:** Save this as `eslint.config.ts`. ESLint needs
+> [jiti](https://github.com/unjs/jiti) to load TypeScript config files, so
+> install it as a dev dependency.
+
 ```typescript
 import astroPlugin from 'eslint-plugin-astro'
 import jsxA11yPlugin from 'eslint-plugin-jsx-a11y'
