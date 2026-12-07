@@ -4,7 +4,7 @@
   import favicon from '#lib/assets/favicon.png'
   import Footer from '#lib/components/Footer/Footer.svelte'
   import Header from '#lib/components/Header/Header.svelte'
-  import SkipLink from '#lib/components/SkipLink/SkipLink.svelte'
+  import SkipLink from '#lib/components/SkipLink.svelte'
   import type { LayoutProps } from './$types'
   import { page } from '$app/state'
   import { title, description, url } from '#lib'
