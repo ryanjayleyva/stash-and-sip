@@ -40,3 +40,19 @@
 .header__home:focus-visible {
   color: var(--color-link-hover);
 }
+
+/* On phones the label gives way to an arrow so the search box keeps its room. */
+.header__home-arrow {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .header__home-arrow {
+    display: inline;
+    font-size: 1.15rem;
+  }
+
+  .header__home-text {
+    display: none;
+  }
+}
