@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import NoteLinks from '#lib/components/NoteLinks/NoteLinks.svelte'
+import NoteLinks from '#lib/components/NoteLinks.svelte'
 
 const newestNote = {
   title: 'Newest note',
@@ -23,7 +23,7 @@ describe('NoteLinks', () => {
   it('renders nothing when there are no notes', async () => {
     await render(NoteLinks, { links: [] })
 
-    const noteList = document.body.querySelector('.note-links')
+    const noteList = document.body.querySelector('.links')
 
     expect(noteList).toBeNull()
   })

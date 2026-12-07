@@ -1,5 +1,5 @@
 <script lang="ts">
-  import NoteLinks from '#lib/components/NoteLinks/NoteLinks.svelte'
+  import NoteLinks from '#lib/components/NoteLinks.svelte'
   import type { NoteLink } from '#lib/notes.ts'
 
   interface Props {
