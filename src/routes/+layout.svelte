@@ -13,16 +13,25 @@
 
   // Recomputed on every navigation, so each note gets its own canonical URL.
   const canonical = $derived(new URL(page.url.pathname, url).href)
+
+  // Only note pages return metadata; the index falls back to the site values.
+  const note = $derived(page.data.metadata)
+  const pageTitle = $derived(note ? `${note.title} · ${title}` : title)
+  const pageDescription = $derived(note?.description ?? description)
 </script>
 
 <svelte:head>
   {#if page.error}
-    <title>Page Not Found · {title}</title>
+    <title>{page.status === 404 ? 'Page Not Found' : 'Error'} · {title}</title>
     <meta name="robots" content="noindex" />
   {:else}
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content={title} />
+    <meta property="og:type" content={note ? 'article' : 'website'} />
+    <meta property="og:title" content={note?.title ?? title} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
   {/if}
   <link rel="icon" type="image/png" href={favicon} />
