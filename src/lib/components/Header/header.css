@@ -36,6 +36,27 @@
   font-size: 0.85rem;
 }
 
+.header__home::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background-color: var(--color-success);
+  animation: header-blink 2s ease-in-out infinite;
+}
+
+@keyframes header-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
 .header__home:hover,
 .header__home:focus-visible {
   color: var(--color-link-hover);
