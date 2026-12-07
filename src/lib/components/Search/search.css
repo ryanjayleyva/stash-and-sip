@@ -44,12 +44,6 @@
   box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.25);
 }
 
-.search__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
 .search__result {
   display: grid;
   gap: 0.125rem;
@@ -59,13 +53,12 @@
 }
 
 .search__result:hover,
-.search__result:focus-visible {
+.search__result--active {
   background-color: var(--color-surface-raised);
-  outline: 0;
 }
 
 .search__result:hover .search__result-title,
-.search__result:focus-visible .search__result-title {
+.search__result--active .search__result-title {
   color: var(--color-link-hover);
 }
 
