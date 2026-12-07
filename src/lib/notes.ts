@@ -41,6 +41,7 @@ export interface NoteLink {
   title: string
   slug: string
   date: Date
+  tags: string[]
 }
 
 const NOTES_PREFIX = '/src/content/notes/'
@@ -62,11 +63,15 @@ export function parseNoteDate(published: string): Date {
 /** Every note as a link, newest first. */
 export function getNoteLinks(): NoteLink[] {
   return Object.entries(noteMetadata)
-    .map(([path, raw]) => ({
-      title: parseNoteMetadata(raw).title,
-      slug: path.slice(NOTES_PREFIX.length, -'.md'.length),
-      date: parseNoteDate(parseNoteMetadata(raw).published),
-    }))
+    .map(([path, raw]) => {
+      const { title, published, tags } = parseNoteMetadata(raw)
+      return {
+        title,
+        slug: path.slice(NOTES_PREFIX.length, -'.md'.length),
+        date: parseNoteDate(published),
+        tags,
+      }
+    })
     .sort((a, b) => b.date.valueOf() - a.date.valueOf())
 }
 
