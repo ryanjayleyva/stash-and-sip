@@ -7,7 +7,7 @@
     loadSource: () => Promise<string>
   }
 
-  const COPIED_MESSAGE = 'Note copied'
+  const COPIED_MESSAGE = 'Copied as Markdown'
 
   const { loadSource }: Props = $props()
 

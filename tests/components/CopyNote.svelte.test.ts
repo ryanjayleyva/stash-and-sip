@@ -50,7 +50,7 @@ describe('CopyNote', () => {
     const status = page.getByRole('status')
 
     await page.getByRole('button', { name: 'Copy' }).click()
-    await expect.element(status).toHaveTextContent('Note copied')
+    await expect.element(status).toHaveTextContent('Copied as Markdown')
 
     await vi.advanceTimersByTimeAsync(RESET_DELAY_MS)
     expect(status.element().textContent).toBe('')
