@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { createRawSnippet } from 'svelte'
 import { render } from 'vitest-browser-svelte'
-import CodeBlock from '#lib/components/CodeBlock/CodeBlock.svelte'
+import CodeBlock from '#lib/components/CodeBlock.svelte'
 
 const codeToCopy = 'const answer = 42'
 const RESET_DELAY_MS = 2000
@@ -51,7 +51,7 @@ describe('CodeBlock', () => {
       name: 'Copied code to clipboard',
     })
     await expect.element(copiedButton).toHaveTextContent('Copied')
-    await expect.element(copiedButton).toHaveClass('copy-button--copied')
+    await expect.element(copiedButton).toHaveClass('copied')
   })
 
   it('goes back to the copy state after two seconds', async () => {
@@ -64,7 +64,7 @@ describe('CodeBlock', () => {
       name: 'Copy code to clipboard',
     })
     await expect.element(copyButton).toHaveTextContent('Copy')
-    await expect.element(copyButton).not.toHaveClass('copy-button--copied')
+    await expect.element(copyButton).not.toHaveClass('copied')
   })
 
   it('stays in the copy state when the clipboard refuses the code', async () => {
