@@ -55,4 +55,24 @@ describe('NoteLinks', () => {
     await expect.element(page.getByText('12/07')).toBeInTheDocument()
     await expect.element(page.getByText('01/05')).toBeInTheDocument()
   })
+
+  it('labels each year once, newest year first', async () => {
+    const earlierYearNote = {
+      title: 'Earlier note',
+      slug: 'earlier-note',
+      date: new Date('2025-06-01T00:00:00Z'),
+      tags: [],
+    }
+
+    await render(NoteLinks, {
+      links: [...notesNewestFirst, earlierYearNote],
+    })
+
+    const years = page
+      .getByText(/^\d{4}$/)
+      .elements()
+      .map(label => label.textContent.trim())
+
+    expect(years).toEqual(['2026', '2025'])
+  })
 })
