@@ -1,7 +1,7 @@
 <script lang="ts">
   import './not-found.css'
   import { resolve } from '$app/paths'
-  import { title, url } from '#lib'
+  import { heading, url } from '#lib'
 
   interface Props {
     status: number
@@ -73,7 +73,7 @@
 
 <section class="not-found" aria-labelledby="not-found-title">
   <header class="not-found__header">
-    <span class="not-found__site">{title.toUpperCase()}</span>
+    <span class="not-found__site">{heading.toUpperCase()}</span>
     <span class="not-found__separator">/</span>
     <span class="not-found__state">detached HEAD</span>
   </header>
