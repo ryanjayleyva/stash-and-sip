@@ -7,12 +7,12 @@
   import SkipLink from '#lib/components/SkipLink.svelte'
   import type { LayoutProps } from './$types'
   import { page } from '$app/state'
-  import { title, description, url } from '#lib'
+  import { title, description, home } from '#lib'
 
   let { children }: LayoutProps = $props()
 
   // Recomputed on every navigation, so each note gets its own canonical URL.
-  const canonical = $derived(new URL(page.url.pathname, url).href)
+  const canonical = $derived(new URL(page.url.pathname, home).href)
 
   // Only note pages return metadata; the index falls back to the site values.
   const note = $derived(page.data.metadata)
