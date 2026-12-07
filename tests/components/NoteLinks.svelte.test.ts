@@ -7,12 +7,14 @@ const newestNote = {
   title: 'Newest note',
   slug: 'eslint/newest-note',
   date: new Date('2026-12-07T00:00:00Z'),
+  tags: ['eslint'],
 }
 
 const oldestNote = {
   title: 'Oldest note',
   slug: 'oldest-note',
   date: new Date('2026-01-05T00:00:00Z'),
+  tags: [],
 }
 
 const notesNewestFirst = [newestNote, oldestNote]
