@@ -16,10 +16,15 @@
 </script>
 
 <svelte:head>
-  <title>{title}</title>
-  <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
-  <meta property="og:url" content={canonical} />
+  {#if page.error}
+    <title>Page Not Found · {title}</title>
+    <meta name="robots" content="noindex" />
+  {:else}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+  {/if}
   <link rel="icon" type="image/png" href={favicon} />
 </svelte:head>
 
