@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
   import favicon from '#lib/assets/favicon.png'
-  import Search from '#lib/components/Search/Search.svelte'
+  import Search from '#lib/components/Search.svelte'
   import { getNoteLinks } from '#lib/notes.ts'
   import { home, title } from '#lib'
 </script>
