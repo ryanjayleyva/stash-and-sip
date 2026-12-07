@@ -10,6 +10,10 @@ interface NoteModule {
 
 const PREFIX = '/src/content/notes/'
 const notes = import.meta.glob<NoteModule>('/src/content/notes/**/*.md')
+const noteSources = import.meta.glob<string>('/src/content/notes/**/*.md', {
+  query: '?raw',
+  import: 'default',
+})
 
 export const prerender = true
 
@@ -22,10 +26,14 @@ export const load: PageLoad = async ({ params }) => {
   const importNote = notes[`${PREFIX}${params.slug}.md`]
   if (!importNote) error(404, 'Note not found')
 
+  const importSource = noteSources[`${PREFIX}${params.slug}.md`]
+  if (!importSource) error(404, 'Note not found')
+
   const note = await importNote()
 
   return {
     note: note.default,
     metadata: parseNoteMetadata(note.metadata),
+    loadSource: importSource,
   }
 }

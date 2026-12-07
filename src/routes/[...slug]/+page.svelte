@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { PageProps } from './$types'
+  import CopyNote from '#lib/components/CopyNote/CopyNote.svelte'
   import Note from '#lib/components/Note/Note.svelte'
 
   const { data }: PageProps = $props()
@@ -14,3 +15,5 @@
 />
 
 <data.note />
+
+<CopyNote loadSource={data.loadSource} />
