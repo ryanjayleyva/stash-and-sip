@@ -4,7 +4,7 @@ description:
   'A typed Prettier config in TypeScript with no semicolons, single quotes, and
   import sorting through @ianvs/prettier-plugin-sort-imports.'
 published: 'December 7, 2026 09:50'
-tags: ['prettier', 'tooling']
+tags: ['prettier', 'typescript']
 ---
 
 ```typescript
