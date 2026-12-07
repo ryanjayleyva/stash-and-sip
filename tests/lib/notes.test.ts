@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   formatShortDate,
+  getNoteLinks,
   parseNoteDate,
   parseNoteMetadata,
 } from '#lib/notes.ts'
@@ -92,6 +93,17 @@ describe('parseNoteMetadata', () => {
         )
       }
     )
+  })
+})
+
+describe('getNoteLinks', () => {
+  it('returns the tags of every note', () => {
+    const links = getNoteLinks()
+
+    expect(links.length).toBeGreaterThan(0)
+    for (const { tags } of links) {
+      expect(tags.every(tag => typeof tag === 'string')).toBe(true)
+    }
   })
 })
 
