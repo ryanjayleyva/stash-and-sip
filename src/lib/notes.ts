@@ -41,6 +41,7 @@ export interface NoteLink {
   title: string
   slug: string
   date: Date
+  updated?: Date
   tags: string[]
 }
 
@@ -64,12 +65,13 @@ export function parseNoteDate(published: string): Date {
 export function getNoteLinks(): NoteLink[] {
   return Object.entries(noteMetadata)
     .map(([path, raw]) => {
-      const { title, published, tags } = parseNoteMetadata(raw)
+      const { title, published, updated, tags } = parseNoteMetadata(raw)
       return {
         title,
         slug: path.slice(NOTES_PREFIX.length, -'.md'.length),
         date: parseNoteDate(published),
         tags,
+        ...(updated === undefined ? {} : { updated: parseNoteDate(updated) }),
       }
     })
     .sort((a, b) => b.date.valueOf() - a.date.valueOf())
