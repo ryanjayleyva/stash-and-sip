@@ -24,7 +24,7 @@ export default defineConfig({
   plugins: [
     mdsvex({
       extensions: ['.md'],
-      components: './src/lib/components/CodeBlock/index.ts',
+      components: './src/lib/components/markdown.ts',
       heading_ids: true,
       unwrap_images: true,
       plugins: [
