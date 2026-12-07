@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import Header from '#lib/components/Header/Header.svelte'
+import Header from '#lib/components/Header.svelte'
 
 describe('Header', () => {
   it('links back to the main blog', async () => {
