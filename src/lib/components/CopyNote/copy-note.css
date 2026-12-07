@@ -1,0 +1,36 @@
+.copy-note {
+  margin-top: 3rem;
+}
+
+.copy-note__button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--color-link);
+  cursor: pointer;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.copy-note__button:hover,
+.copy-note__button:focus-visible {
+  color: var(--color-link-hover);
+  outline: 0;
+}
+
+.copy-note__status {
+  margin-inline-start: 0.75rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+
+/* Without scripting the button cannot copy. */
+@media (scripting: none) {
+  .copy-note {
+    display: none;
+  }
+}
