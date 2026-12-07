@@ -6,4 +6,8 @@
     "directory": "./build",
     "not_found_handling": "404-page",
   },
+  "routes": [
+    { "pattern": "rjleyva.com/notes", "zone_name": "rjleyva.com" },
+    { "pattern": "rjleyva.com/notes/*", "zone_name": "rjleyva.com" },
+  ],
 }
