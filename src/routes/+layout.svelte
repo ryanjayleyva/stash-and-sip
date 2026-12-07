@@ -23,9 +23,11 @@
   <link rel="icon" type="image/png" href={favicon} />
 </svelte:head>
 
-<SkipLink />
-<Header />
-<main id="main-content" class="page-shell__main">
-  {@render children()}
-</main>
-<Footer />
+<div class="page-shell">
+  <SkipLink />
+  <Header />
+  <main id="main-content" class="page-shell__main">
+    {@render children()}
+  </main>
+  <Footer />
+</div>
