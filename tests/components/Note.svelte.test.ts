@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import Note from '#lib/components/Note/Note.svelte'
+import Note from '#lib/components/Note.svelte'
 
 const requiredProps = {
   title: 'A note',
@@ -36,7 +36,7 @@ describe('Note', () => {
   it('leaves the description out when the note has none', async () => {
     await render(Note, requiredProps)
 
-    const description = document.body.querySelector('.note__description')
+    const description = document.body.querySelector('.description')
 
     expect(description).toBeNull()
   })
