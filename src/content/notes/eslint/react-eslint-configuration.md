@@ -9,7 +9,7 @@ tags: ['vite', 'react', 'typescript', 'eslint']
 
 This ESLint configuration targets Vite and React-based TypeScript projects.
 
-```js
+```typescript
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import reactPlugin from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
