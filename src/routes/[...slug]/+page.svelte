@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageProps } from './$types'
   import CopyNote from '#lib/components/CopyNote/CopyNote.svelte'
-  import Note from '#lib/components/Note/Note.svelte'
+  import Note from '#lib/components/Note.svelte'
 
   const { data }: PageProps = $props()
 </script>
