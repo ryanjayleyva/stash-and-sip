@@ -1,14 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import NotFound from '#lib/components/NotFound/NotFound.svelte'
+import NotFound from '#lib/components/NotFound.svelte'
 
 const props = { status: 404, path: '/notes/missing' }
 
 function sha(): HTMLElement {
-  const element = document.body.querySelector<HTMLElement>(
-    '.not-found__sha-rest'
-  )
+  const element = document.body.querySelector<HTMLElement>('.sha-rest')
   if (!element) throw new Error('id element not rendered')
   return element
 }
