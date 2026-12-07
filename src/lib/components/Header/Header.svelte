@@ -12,6 +12,7 @@
     <div class="header__start">
       <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external site, not a route of this app -->
       <a class="header__home" href={home} aria-label="rjleyva.com">
+        <span class="header__home-arrow" aria-hidden="true">←</span>
         <span class="header__home-text" aria-hidden="true">rjleyva.com /</span>
       </a>
       <a class="header__brand" href={resolve('/')} aria-label={title}>
