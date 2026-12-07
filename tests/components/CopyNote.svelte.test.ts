@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import CopyNote from '#lib/components/CopyNote/CopyNote.svelte'
+import CopyNote from '#lib/components/CopyNote.svelte'
 
 const source = '---\ntitle: A note\n---\n\nSome **markdown**.'
 const RESET_DELAY_MS = 2000
