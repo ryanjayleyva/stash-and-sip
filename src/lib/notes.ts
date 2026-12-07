@@ -46,6 +46,15 @@ export interface NoteLink {
 }
 
 const NOTES_PREFIX = '/src/content/notes/'
+const NOTES_EXTENSION = '.md'
+
+/** Turns a note's file path into its URL slug, such as "eslint/my-note". */
+export const pathToSlug = (path: string): string =>
+  path.slice(NOTES_PREFIX.length, -NOTES_EXTENSION.length)
+
+/** Turns a URL slug back into the note's file path. */
+export const slugToPath = (slug: string): string =>
+  `${NOTES_PREFIX}${slug}${NOTES_EXTENSION}`
 
 const noteMetadata = import.meta.glob<unknown>('/src/content/notes/**/*.md', {
   query: '?metadata',
@@ -68,7 +77,7 @@ export function getNoteLinks(): NoteLink[] {
       const { title, published, updated, tags } = parseNoteMetadata(raw)
       return {
         title,
-        slug: path.slice(NOTES_PREFIX.length, -'.md'.length),
+        slug: pathToSlug(path),
         date: parseNoteDate(published),
         tags,
         ...(updated === undefined ? {} : { updated: parseNoteDate(updated) }),

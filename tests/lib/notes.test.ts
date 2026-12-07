@@ -4,6 +4,8 @@ import {
   getNoteLinks,
   parseNoteDate,
   parseNoteMetadata,
+  pathToSlug,
+  slugToPath,
 } from '#lib/notes.ts'
 
 const validFrontmatter = {
@@ -140,5 +142,25 @@ describe('formatShortDate', () => {
 
     expect(formatShortDate(lastSecondOfFebruary28)).toBe('02/28')
     expect(formatShortDate(firstSecondOfMarch1)).toBe('03/01')
+  })
+})
+
+describe('pathToSlug and slugToPath', () => {
+  it('turns a note file path into its slug', () => {
+    expect(pathToSlug('/src/content/notes/eslint/my-note.md')).toBe(
+      'eslint/my-note'
+    )
+  })
+
+  it('turns a slug back into the note file path', () => {
+    expect(slugToPath('eslint/my-note')).toBe(
+      '/src/content/notes/eslint/my-note.md'
+    )
+  })
+
+  it('round-trips a nested slug', () => {
+    const slug = 'prettier/prettier-json-configuration'
+
+    expect(pathToSlug(slugToPath(slug))).toBe(slug)
   })
 })
