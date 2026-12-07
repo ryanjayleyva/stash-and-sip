@@ -72,10 +72,26 @@
     input?.select()
   }
 
-  function handleOutsideClick(event: MouseEvent) {
-    if (event.target instanceof Node && form?.contains(event.target)) return
+  function dismiss() {
     activeIndex = -1
     isDismissed = true
+  }
+
+  function handleOutsideClick(event: MouseEvent) {
+    if (event.target instanceof Node && form?.contains(event.target)) return
+    dismiss()
+  }
+
+  // Covers tabbing away. A missing relatedTarget (a click on the page, or the
+  // window losing focus) is left to the outside click, because some browsers
+  // do not focus a link on click and would drop the result being clicked.
+  function handleFocusOut(event: FocusEvent) {
+    if (
+      event.relatedTarget instanceof Node &&
+      !form?.contains(event.relatedTarget)
+    ) {
+      dismiss()
+    }
   }
 
   function handleKeydown(
@@ -115,7 +131,13 @@
 
 <svelte:window onkeydown={handleShortcut} onclick={handleOutsideClick} />
 
-<form class="search" role="search" bind:this={form} onsubmit={ignoreSubmit}>
+<form
+  class="search"
+  role="search"
+  bind:this={form}
+  onsubmit={ignoreSubmit}
+  onfocusout={handleFocusOut}
+>
   <label class="search__label" for="note-search">Search notes</label>
   <input
     class="search__input"
