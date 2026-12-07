@@ -15,7 +15,7 @@ describe('Header', () => {
   it('keeps the brand link to the notes home', async () => {
     await render(Header)
 
-    const brand = page.getByRole('link', { name: 'Stash & Sip' })
+    const brand = page.getByRole('link', { name: 'Stash and Sip' })
 
     await expect.element(brand).toHaveAttribute('href', '/notes/')
   })

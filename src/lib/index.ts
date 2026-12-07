@@ -1,6 +1,6 @@
 import { dev } from '$app/env'
 
-export const title = 'Stash & Sip'
+export const title = 'Stash and Sip'
 export const heading = 'Stash & Sip'
 export const author = 'RJ Leyva'
 export const description =
