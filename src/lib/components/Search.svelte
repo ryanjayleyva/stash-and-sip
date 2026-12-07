@@ -1,5 +1,4 @@
 <script lang="ts">
-  import './search.css'
   import { afterNavigate, goto } from '$app/navigation'
   import { resolve } from '$app/paths'
   import { formatShortDate, type NoteLink } from '#lib/notes.ts'
@@ -132,15 +131,13 @@
 <svelte:window onkeydown={handleShortcut} onclick={handleOutsideClick} />
 
 <form
-  class="search"
   role="search"
   bind:this={form}
   onsubmit={ignoreSubmit}
   onfocusout={handleFocusOut}
 >
-  <label class="search__label" for="note-search">Search notes</label>
+  <label class="sr-only" for="note-search">Search notes</label>
   <input
-    class="search__input"
     id="note-search"
     type="search"
     placeholder="Search notes"
@@ -155,32 +152,27 @@
     oninput={handleInput}
     onkeydown={handleKeydown}
   />
-  <kbd class="search__shortcut" aria-hidden="true">cmd + k</kbd>
-  <kbd class="search__shortcut search__shortcut--exit" aria-hidden="true">
-    esc
-  </kbd>
+  <kbd class="shortcut" aria-hidden="true">cmd + k</kbd>
+  <kbd class="shortcut exit" aria-hidden="true"> esc </kbd>
   {#if showResults}
-    <div class="search__results">
+    <div class="results">
       {#if matches.length === 0}
-        <p class="search__empty" role="status">
+        <p class="empty" role="status">
           No notes match "{query.trim()}"
         </p>
       {:else}
         <div id={RESULTS_ID} role="listbox" aria-label="Matching notes">
           {#each matches as link, index (link.slug)}
             <a
-              class={[
-                'search__result',
-                index === activeIndex && 'search__result--active',
-              ]}
+              class={['result', index === activeIndex && 'active']}
               id={optionId(index)}
               role="option"
               aria-selected={index === activeIndex}
               tabindex="-1"
               href={resolve('/[...slug]', { slug: link.slug })}
             >
-              <span class="search__result-title">{link.title}</span>
-              <span class="search__result-meta">{describe(link)}</span>
+              <span class="title">{link.title}</span>
+              <span class="meta">{describe(link)}</span>
             </a>
           {/each}
         </div>
@@ -188,3 +180,107 @@
     </div>
   {/if}
 </form>
+
+<style>
+  form {
+    position: relative;
+  }
+
+  input {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-surface-raised);
+    border-radius: 0.25rem;
+    color: var(--color-text);
+    font-family: var(--font-geist), system-ui, sans-serif;
+    font-size: 0.8rem;
+    padding: 0.375rem 2.5rem 0.375rem 0.625rem;
+    width: 16rem;
+  }
+
+  input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .shortcut {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    border: 1px solid var(--color-surface-raised);
+    border-radius: 0.25rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+    line-height: 1;
+    padding: 0.25rem 0.375rem;
+    pointer-events: none;
+  }
+
+  .exit {
+    display: none;
+  }
+
+  input:focus ~ .shortcut {
+    display: none;
+  }
+
+  input:focus ~ .exit {
+    display: inline-block;
+  }
+
+  .results {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    max-height: 18rem;
+    overflow-y: auto;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-surface-raised);
+    border-radius: 0.25rem;
+    box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.25);
+  }
+
+  .result {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.5rem 0.625rem;
+    color: var(--color-text);
+    font-family: var(--font-geist), system-ui, sans-serif;
+  }
+
+  .result:hover,
+  .active {
+    background-color: var(--color-surface-raised);
+  }
+
+  .result:hover .title,
+  .active .title {
+    color: var(--color-link-hover);
+  }
+
+  .title {
+    font-size: 0.85rem;
+  }
+
+  .meta {
+    color: var(--color-text-muted);
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+  }
+
+  .empty {
+    margin: 0;
+    padding: 0.5rem 0.625rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+  }
+
+  @media (max-width: 24rem) {
+    input {
+      width: 12rem;
+    }
+  }
+</style>

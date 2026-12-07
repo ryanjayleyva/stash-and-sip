@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import Search from '#lib/components/Search/Search.svelte'
+import Search from '#lib/components/Search.svelte'
 import type { NoteLink } from '#lib/notes.ts'
 
 const { goto, afterNavigate } = vi.hoisted(() => ({
