@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { createRawSnippet } from 'svelte'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import Note from '#lib/components/Note.svelte'
@@ -72,5 +73,18 @@ describe('Note', () => {
     const tagLists = page.getByRole('list').elements()
 
     expect(tagLists).toHaveLength(0)
+  })
+
+  it('renders its children inside the article, after the header', async () => {
+    const body = createRawSnippet(() => ({
+      render: () => '<p>The note body</p>',
+    }))
+
+    await render(Note, { ...requiredProps, children: body })
+
+    const article = page.getByRole('article')
+    const bodyText = article.getByText('The note body')
+
+    await expect.element(bodyText).toBeInTheDocument()
   })
 })
