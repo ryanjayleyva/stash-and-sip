@@ -12,8 +12,8 @@
   published={data.metadata.published}
   updated={data.metadata.updated}
   tags={data.metadata.tags}
-/>
+>
+  <data.note />
 
-<data.note />
-
-<CopyNote loadSource={data.loadSource} />
+  <CopyNote loadSource={data.loadSource} />
+</Note>

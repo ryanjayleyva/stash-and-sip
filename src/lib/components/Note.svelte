@@ -1,13 +1,24 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte'
+
   interface Props {
     title: string
     description?: string | undefined
     published: string
     updated?: string | undefined
     tags?: string[]
+    /** The note's body, rendered inside the article after its header. */
+    children?: Snippet
   }
 
-  const { title, description, published, updated, tags = [] }: Props = $props()
+  const {
+    title,
+    description,
+    published,
+    updated,
+    tags = [],
+    children,
+  }: Props = $props()
 
   const showUpdated = $derived(updated !== undefined && updated !== published)
 </script>
@@ -33,6 +44,7 @@
       {/each}
     </ul>
   {/if}
+  {@render children?.()}
 </article>
 
 <style>
