@@ -14,14 +14,18 @@
 
   const { links = [] }: Props = $props()
 
+  let form: HTMLFormElement | undefined = $state()
+  let input: HTMLInputElement | undefined = $state()
   let query = $state('')
   let activeIndex = $state(-1)
+  let isDismissed = $state(false)
 
   const hasQuery = $derived(query.trim() !== '')
+  const showResults = $derived(hasQuery && !isDismissed)
   const matches = $derived(
     links.filter(link => matchesEntry(link, query)).slice(0, MAX_RESULTS)
   )
-  const isOpen = $derived(hasQuery && matches.length > 0)
+  const isOpen = $derived(showResults && matches.length > 0)
   const activeResultId = $derived(
     isOpen && activeIndex >= 0 ? optionId(activeIndex) : undefined
   )
@@ -31,6 +35,7 @@
   afterNavigate(() => {
     query = ''
     activeIndex = -1
+    isDismissed = false
   })
 
   // Keep the active result in view when the list scrolls.
@@ -50,8 +55,27 @@
     event.preventDefault()
   }
 
-  function resetActive() {
+  function handleInput() {
     activeIndex = -1
+    isDismissed = false
+  }
+
+  function handleFocus() {
+    isDismissed = false
+  }
+
+  function handleShortcut(event: KeyboardEvent) {
+    if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k')
+      return
+    event.preventDefault()
+    input?.focus()
+    input?.select()
+  }
+
+  function handleOutsideClick(event: MouseEvent) {
+    if (event.target instanceof Node && form?.contains(event.target)) return
+    activeIndex = -1
+    isDismissed = true
   }
 
   function handleKeydown(
@@ -89,7 +113,9 @@
   }
 </script>
 
-<form class="search" role="search" onsubmit={ignoreSubmit}>
+<svelte:window onkeydown={handleShortcut} onclick={handleOutsideClick} />
+
+<form class="search" role="search" bind:this={form} onsubmit={ignoreSubmit}>
   <label class="search__label" for="note-search">Search notes</label>
   <input
     class="search__input"
@@ -101,11 +127,17 @@
     aria-expanded={isOpen}
     aria-controls={isOpen ? RESULTS_ID : undefined}
     aria-activedescendant={activeResultId}
+    bind:this={input}
     bind:value={query}
-    oninput={resetActive}
+    onfocus={handleFocus}
+    oninput={handleInput}
     onkeydown={handleKeydown}
   />
-  {#if hasQuery}
+  <kbd class="search__shortcut" aria-hidden="true">cmd + k</kbd>
+  <kbd class="search__shortcut search__shortcut--exit" aria-hidden="true">
+    esc
+  </kbd>
+  {#if showResults}
     <div class="search__results">
       {#if matches.length === 0}
         <p class="search__empty" role="status">
