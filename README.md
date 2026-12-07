@@ -1,12 +1,9 @@
 # stash-and-sip
 
-Raw notes from
-[Between Commits and Coffee](https://github.com/ryanjayleyva/between-commits-and-coffee).
-Stashed thoughts, sipped slowly.
-
-<!-- prettier-ignore -->
-> [!NOTE]
-> Work in progress.
+The notes page of my
+[Between Commits and Coffee](https://github.com/ryanjayleyva/between-commits-and-coffee)
+blog. Raw notes from between commits and coffee. Stashed thoughts, sipped
+slowly.
 
 ## License
 
