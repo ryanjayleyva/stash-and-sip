@@ -3,7 +3,7 @@ title: 'React ESLint Configuration'
 description:
   'An ESLint flat config for Vite and React TypeScript projects, with React,
   hooks, refresh, and accessibility rules.'
-published: December 6, 2026
+published: 'December 6, 2026 14:17'
 tags: ['vite', 'react', 'typescript', 'eslint']
 ---
 

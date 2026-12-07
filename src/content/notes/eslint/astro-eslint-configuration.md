@@ -3,7 +3,7 @@ title: 'Astro ESLint Configuration'
 description:
   "An ESLint flat config for Astro monorepos with React islands and Supabase
   Edge Functions, with TypeScript, hooks, and accessibility rules.'"
-published: 'December 7, 2026'
+published: 'December 7, 2026 09:36'
 tags: ['astro', 'eslint', 'typescript', 'react']
 ---
 
