@@ -18,9 +18,17 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "lint": "prettier --check . && eslint .",
+    "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test:unit": "vitest",
-    "test": "npm run test:unit -- --run"
+    "test": "npm run test:unit -- --run",
+    "test:watch": "vitest",
+    "deploy": "npm run build && wrangler deploy",
+    "cf:dev": "npm run build && wrangler dev --port 4173",
+    "cf:serve": "wrangler dev --port 4173",
+    "security": "osv-scanner scan source --lockfile=package-lock.json && npm audit",
+    "security:secrets": "gitleaks git --redact"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
