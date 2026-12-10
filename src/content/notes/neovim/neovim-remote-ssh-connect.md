@@ -14,6 +14,4 @@ interface runs locally.
 ## References
 
 - [Connect UI to a different server](https://neovim.io/doc/user/gui/#remote-ssh)
-  – official docs for remote SSH connections
 - [Demo of remote-ssh `:connect` in Neovim 0.13](https://www.youtube.com/watch?v=kSWB59cAhdk)
-  – video demo by Justin M. Keyes
