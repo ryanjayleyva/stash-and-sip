@@ -15,6 +15,7 @@ import { steps } from '@mdsvex/plugin-steps'
 import { elements } from '@mdsvex/plugin-elements'
 import { callouts } from '@mdsvex/plugin-callouts'
 import { mdsvex } from 'mdsvex'
+import { lua } from './src/lib/highlight-lua.ts'
 import { defineConfig } from 'vitest/config'
 import { playwright } from '@vitest/browser-playwright'
 import adapter from '@sveltejs/adapter-static'
@@ -25,6 +26,8 @@ export default defineConfig({
     mdsvex({
       extensions: ['.md'],
       components: './src/lib/components/markdown.ts',
+      // twinkleplop has no Lua grammar, so use the local tokenizer.
+      highlight: { languages: { lua } },
       heading_ids: true,
       unwrap_images: true,
       plugins: [
