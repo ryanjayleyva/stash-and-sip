@@ -2,9 +2,12 @@
   import type { PageProps } from './$types'
   import CopyNote from '#lib/components/CopyNote.svelte'
   import Note from '#lib/components/Note.svelte'
+  import ReadingProgress from '#lib/components/ReadingProgress.svelte'
 
   const { data }: PageProps = $props()
 </script>
+
+<ReadingProgress />
 
 <Note
   title={data.metadata.title}
