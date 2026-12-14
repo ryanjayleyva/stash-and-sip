@@ -6,6 +6,9 @@
       document.documentElement.scrollHeight - window.innerHeight
     ratio = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0
   }
+
+  // Sync on mount: onload has already fired after client-side navigation
+  $effect(update)
 </script>
 
 <svelte:window onscroll={update} onresize={update} onload={update} />
