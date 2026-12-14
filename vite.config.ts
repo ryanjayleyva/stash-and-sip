@@ -5,7 +5,7 @@ import { citations } from '@mdsvex/plugin-citations'
 import { references } from '@mdsvex/plugin-references'
 import { external_links } from '@mdsvex/plugin-external-links'
 import { toc } from '@mdsvex/plugin-toc'
-import { anchors } from '@mdsvex/plugin-anchors'
+// import { anchors } from '@mdsvex/plugin-anchors'
 import { figures } from '@mdsvex/plugin-figures'
 import { embeds } from '@mdsvex/plugin-embeds'
 import { diagram } from '@mdsvex/plugin-diagram'
@@ -39,7 +39,6 @@ export default defineConfig({
         diagram(),
         embeds(),
         figures(),
-        anchors(),
         toc(),
         external_links(),
         references(),
