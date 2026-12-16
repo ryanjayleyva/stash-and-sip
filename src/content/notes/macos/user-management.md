@@ -30,6 +30,6 @@ tags: ['terminal', 'commands', 'macos', 'user-management']
 
 ## Resources
 
-- https://support.apple.com/en-gb/102547
-- https://support.apple.com/en-my/guide/mac-help/-mh15191/mac
-- https://okojyo-soft.com/commands/en/macos/sysadminctl/
+- [Apple Support: macOS user accounts](https://support.apple.com/en-gb/102547)
+- [Apple Support: Mac User Guide](https://support.apple.com/en-my/guide/mac-help/-mh15191/mac)
+- [sysadminctl command reference](https://okojyo-soft.com/commands/en/macos/sysadminctl/)
