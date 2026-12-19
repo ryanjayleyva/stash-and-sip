@@ -14,8 +14,10 @@ tags: ['claude', 'claude-code', 'agents', 'workflow']
 
 <img
   src={panes}
+  width="780"
+  height="480"
   alt="Five Claude Code sessions: a terminal on the left, docs, gaps, email and execute in a grid on the right"
-  style="width: 100%; max-width: 618px; margin-top: 1.5rem"
+  style="width: 100%; max-width: 618px; height: auto; margin-top: 1.5rem"
 />
 
 I run several Claude Code sessions side by side in the Claude Code desktop app.
