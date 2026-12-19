@@ -8,29 +8,31 @@ published: 'December 18, 2026 04:31'
 tags: ['claude', 'claude-code', 'agents', 'workflow']
 ---
 
-<div style="margin-top: 1.5rem; width: min(618px, calc(100vw - 2rem)); margin-inline: calc(50% - min(309px, 50vw - 1rem))">
-  <enhanced:img
-    src="#lib/assets/claude-code-preview.png"
-    alt="Claude Code app with a terminal pane and four sessions in a grid"
-    sizes="min(618px, 100vw)"
-  />
-</div>
+<script>
+  import panes from '#lib/assets/claude-code-panes.svg'
+</script>
+
+<img
+  src={panes}
+  alt="Five Claude Code sessions: a terminal on the left, docs, gaps, email and execute in a grid on the right"
+  style="width: 100%; max-width: 618px; margin-top: 1.5rem"
+/>
 
 I run several Claude Code sessions side by side in the Claude Code desktop app.
 Each session has one job and doesn't step on the others.
 
 ## Layout
 
-| Pane         | Responsibility                                                     |
-| ------------ | ------------------------------------------------------------------ |
-| Left         | Terminal for code review, refactoring, and git operations          |
-| Top left     | Planning and writing docs and ADRs (architecture decision records) |
-| Top right    | Finding the gaps and creating `PLAN.md`                            |
-| Bottom left  | Drafting an email to the customer about the gaps and decisions     |
-| Bottom right | Executing the plan, starting at Step 0.1 in `PLAN.md`              |
+| Pane         | Responsibility                                                                         |
+| ------------ | -------------------------------------------------------------------------------------- |
+| Left         | Terminal for code review, like `git diff`                                              |
+| Top left     | Docs: analyze the customer email and Gong recordings, then hand off to Gaps            |
+| Top right    | Gaps: find gaps and decisions the customer must make, write `PLAN.md`, draft the email |
+| Bottom left  | Email: check the customer's reply, then hand off to Docs and Gaps                      |
+| Bottom right | Execute: run `PLAN.md` from Step 0.1 and apply updates from Gaps                       |
 
-The bottom left session builds on the top right session's output. Each gap it
-finds becomes a decision I need from the customer.
+Every update in Docs is handed to Gaps. Gaps then either drafts a follow-up
+email or updates Execute.
 
 ## Claude Code App Default Keybindings
 
